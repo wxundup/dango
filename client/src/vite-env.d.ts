@@ -1,5 +1,6 @@
 interface ImportMetaEnv {
   readonly VITE_ANILIST_CLIENT_ID: string
+  readonly BASE_URL: string
 }
 
 interface ImportMeta {
@@ -15,3 +16,6 @@ declare module '*.css' {
   const content: string
   export default content
 }
+
+declare const __DANGO_WEB__: boolean
+declare const __DANGO_VERSION__: string

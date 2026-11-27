@@ -241,15 +241,23 @@ const Settings: React.FC = () => {
       }, 1500)
       return
     }
-    const a = document.createElement('a')
-    a.href = '/api/backup-db'
-    a.download = 'dango-backup.json'
-    document.body.appendChild(a)
-    a.click()
-    a.remove()
-    setTimeout(() => {
-      setStatusMessage('Databases exported successfully!')
-    }, 1500)
+    // fetch first: a plain download link skips the service worker in the static build
+    fetch('/api/backup-db')
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`)
+        return res.blob()
+      })
+      .then((blob) => {
+        const a = document.createElement('a')
+        a.href = URL.createObjectURL(blob)
+        a.download = 'dango-backup.json'
+        document.body.appendChild(a)
+        a.click()
+        a.remove()
+        setTimeout(() => URL.revokeObjectURL(a.href), 10000)
+        setStatusMessage('Databases exported successfully!')
+      })
+      .catch((err) => setStatusMessage(`Export failed: ${err.message}`))
   }
 
   const handleRestore = async (event: React.ChangeEvent<HTMLInputElement>) => {

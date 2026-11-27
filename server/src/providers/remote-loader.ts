@@ -547,7 +547,11 @@ async function instantiateModule(
   let mod: Record<string, unknown>
   try {
     const importUrl = `${pathToFileURL(filePath).href}?v=${encodeURIComponent(cacheBuster)}`
-    mod = (await withTimeout(import(importUrl), FETCH_TIMEOUT_MS, `import ${id}`)) as Record<
+    // the browser build cannot import file:// URLs and installs its own loader
+    const browserImport = (globalThis as { __dangoImportProvider?: (p: string) => Promise<unknown> })
+      .__dangoImportProvider
+    const loading = browserImport ? browserImport(filePath) : import(importUrl)
+    mod = (await withTimeout(loading, FETCH_TIMEOUT_MS, `import ${id}`)) as Record<
       string,
       unknown
     >

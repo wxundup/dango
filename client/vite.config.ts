@@ -2,7 +2,15 @@ import { defineConfig } from 'vite'
 import { fileURLToPath, URL } from 'node:url'
 import preact from '@preact/preset-vite'
 
+const WEB = process.env.DANGO_WEB === '1'
+
 export default defineConfig({
+  // DANGO_WEB=1 builds the static, serverless variant hosted under DANGO_BASE
+  base: WEB ? process.env.DANGO_BASE || '/anime/' : '/',
+  define: {
+    __DANGO_WEB__: JSON.stringify(WEB),
+    __DANGO_VERSION__: JSON.stringify(process.env.npm_package_version || ''),
+  },
   // reactAliasesEnabled is off on purpose: `react` must resolve to our
   // local compat layer (preact/compat + `use`/`useOptimistic` polyfills
   // required by react-router v8), not to bare preact/compat.

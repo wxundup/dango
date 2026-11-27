@@ -23,5 +23,5 @@ export const profileStorage = {
 
 export function reloadProfiles() {
   localStorage.setItem('dango:profile-session-change', `${Date.now()}-${Math.random()}`)
-  window.location.assign('/')
+  window.location.assign(import.meta.env.BASE_URL)
 }

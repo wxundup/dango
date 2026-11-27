@@ -5,6 +5,8 @@ import { TRPCError } from '@trpc/server'
 import { profileScope } from '../profile-scope.js'
 
 const t = initTRPC.context<TrpcContext>().create({
+  // the static web build runs this router inside a browser tab
+  allowOutsideOfServer: true,
   errorFormatter: ({ shape, error }) => ({
     ...shape,
     data: {

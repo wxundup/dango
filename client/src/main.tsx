@@ -31,10 +31,13 @@ const queryClient = new QueryClient({
 })
 
 const root = document.getElementById('root')
+const ready: Promise<void> = __DANGO_WEB__
+  ? import('../../web/host').then((m) => m.bootWeb())
+  : Promise.resolve()
 if (root) {
-  render(
+  ready.then(() => render(
     <ProfileGate>
-      <BrowserRouter>
+      <BrowserRouter basename={import.meta.env.BASE_URL.replace(/\/$/, '')}>
         <TRPCProvider trpcClient={trpcClient} queryClient={queryClient}>
           <QueryClientProvider client={queryClient}>
             <SidebarProvider>
@@ -55,5 +58,7 @@ if (root) {
       </BrowserRouter>
     </ProfileGate>,
     root
-  )
+  ), (err) => {
+    root.textContent = `dango could not start: ${err instanceof Error ? err.message : String(err)}`
+  })
 }

@@ -24,8 +24,9 @@ interface HelperReply {
   debug?: { stores?: string[]; names?: string[] }
 }
 
-const HELPER_ZIP_URL =
-  'https://github.com/serifpersia/dango/releases/latest/download/dango-extension.zip'
+const HELPER_ZIP_URL = __DANGO_WEB__
+  ? `${import.meta.env.BASE_URL}extension/dango-extension.zip`
+  : 'https://github.com/serifpersia/dango/releases/latest/download/dango-extension.zip'
 const HELPER_GET_EVENT = 'dango:get-provider-cookie'
 const HELPER_REPLY_EVENT = 'dango:provider-cookie'
 

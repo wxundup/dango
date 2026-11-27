@@ -62,7 +62,7 @@ class ErrorBoundary extends Component<Props, State> {
           <button
             onClick={() => {
               this.setState({ hasError: false })
-              window.location.href = '/'
+              window.location.href = import.meta.env.BASE_URL
             }}
             className={styles.button}
           >
